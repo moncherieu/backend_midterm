@@ -1,0 +1,336 @@
+# ข้อ 1 เพิ่ม / แสดง รายชื่อพรรคการเมือง ผู้สมัคร ส.ส. เขต โดยมีรายละเอียดของเขตเลือกตั้งประกอบ
+
+### POST พรรคการเมือง 1 พรรค 
+POST http://127.0.0.1:8000/Party/
+
+    {
+    "party_name":"พรรคเพื่อไทย",
+    "party_leader":"ทักษิณ ชินวัตร",
+    "party_logo_url": "forthai.png"
+    }
+
+### POST พรรคการเมืองหลายพรรค 
+POST http://127.0.0.1:8000/Parties/
+
+[
+    {
+    "party_name":"พรรคประชาชน",
+    "party_leader":"พิธา ลิ้มเจริญรัตน์",
+    "party_logo_url": "people.png"
+    },
+    {
+    "party_name":"พรรคประชาธิปัตย์",
+    "party_leader":"อภิสิทธิ์ เวชชาชีวะ",
+    "party_logo_url": "democratic.png"
+    }
+]
+
+### GET พรรคทั้งหมด
+GET http://127.0.0.1:8000/Parties/
+
+### POST Region หลายภูมิภาค
+POST http://127.0.0.1:8000/Regions/
+
+[
+  {
+    "name_th": "ภาคกลาง",
+    "total_population": 17000000
+  },
+  {
+    "name_th": "ภาคเหนือ",
+    "total_population": 12000000
+  },
+  {
+    "name_th": "ภาคตะวันออกเฉียงเหนือ",
+    "total_population": 22000000
+  },
+  {
+    "name_th": "ภาคใต้",
+    "total_population": 9000000
+  }
+]
+
+### GET Regions ทั้งหมด
+GET http://127.0.0.1:8000/Regions/
+
+### POST เขตเลือกตั้งหลายเขต
+POST http://127.0.0.1:8000/Constituencies/
+
+[
+  {
+    "region_id": 1,
+    "const_number": 1,
+    "total_eligible_voters": 150000
+  },
+  {
+    "region_id": 1,
+    "const_number": 2,
+    "total_eligible_voters": 145000
+  }
+]
+
+### GET เขตทั้งหมด
+GET http://127.0.0.1:8000/Constituencies/
+
+###  POST Candaidate
+POST http://127.0.0.1:8000/Candidate/
+
+{
+  "const_id": 1,
+  "party_id": 1,
+  "candidate_number": 1,
+  "full_name": "นายยีน ยูน"
+}
+
+###
+POST http://127.0.0.1:8000/Candidate/
+
+{
+  "const_id": 1,
+  "party_id": 2,
+  "candidate_number": 2,
+  "full_name": "นางสาวเอม รอรอดอ"
+}
+
+###
+POST http://127.0.0.1:8000/Candidate/
+
+{
+  "const_id": 1,
+  "party_id": 3,
+  "candidate_number": 3,
+  "full_name": "นางอันอัน อุนอุน"
+}
+
+###
+POST http://127.0.0.1:8000/Candidate/
+
+{
+  "const_id": 2,
+  "party_id": 1,
+  "candidate_number": 1,
+  "full_name": "นางสาวน้ำฟ้า หมวยหมวย"
+}
+
+###
+POST http://127.0.0.1:8000/Candidate/
+
+{
+  "const_id": 2,
+  "party_id": 2,
+  "candidate_number": 2,
+  "full_name": "นายมาย วินัยสูง"
+}
+
+###
+POST http://127.0.0.1:8000/Candidate/
+
+{
+  "const_id": 2,
+  "party_id": 3,
+  "candidate_number": 3,
+  "full_name": "นางชมรี่ ชี้นกเป็นนก"
+}
+
+### GET Candidate all 
+GET http://127.0.0.1:8000/Candidate
+
+### GET All Candidate With detail 
+GET http://127.0.0.1:8000/CandidatesWithDetail
+
+### GET Candidate With detail ทีละคน 
+GET http://127.0.0.1:8000/CandidatesWithDetail/1
+
+#ข้อ 2 เพิ่ม / แสดง รายชื่อผู้มีสิทธิ์เลือกตั้ง โดยมีรายละเอียดของเขตเลือกตั้ง พร้อมทั้งสามารถ อัพเดท สถานะการลงคะแนนได้
+
+### POST Voter หลายๆคน
+POST http://127.0.0.1:8000/Voters
+
+[
+  { "citizen_id": "9000000000011", "full_name": "Lee Taeyong", "const_id": 1 },
+  { "citizen_id": "9000000000012", "full_name": "Seo Youngho", "const_id": 1 },
+  { "citizen_id": "9000000000013", "full_name": "Nakamoto Yuta", "const_id": 1 },
+  { "citizen_id": "9000000000014", "full_name": "Kim Doyoung", "const_id": 1 },
+  { "citizen_id": "9000000000015", "full_name": "Chittaphon Leechaiyapornkul", "const_id": 1 },
+  { "citizen_id": "9000000000016", "full_name": "Jung Jaehyun", "const_id": 1 },
+  { "citizen_id": "9000000000017", "full_name": "Dong Sicheng", "const_id": 1 },
+  { "citizen_id": "9000000000018", "full_name": "Kim Jungwoo", "const_id": 1 },
+  { "citizen_id": "9000000000019", "full_name": "Moon Taeilson", "const_id": 1 }, 
+  { "citizen_id": "9000000000020", "full_name": "Lee Mark", "const_id": 1 },
+
+  { "citizen_id": "9000000000021", "full_name": "Huang Renjun", "const_id": 2 },
+  { "citizen_id": "9000000000022", "full_name": "Lee Jeno", "const_id": 2 },
+  { "citizen_id": "9000000000023", "full_name": "Lee Donghyuck", "const_id": 2 },
+  { "citizen_id": "9000000000024", "full_name": "Na Jaemin", "const_id": 2 },
+  { "citizen_id": "9000000000025", "full_name": "Zhong Chenle", "const_id": 2 },
+  { "citizen_id": "9000000000026", "full_name": "Park Jisung", "const_id": 2 },
+  { "citizen_id": "9000000000027", "full_name": "Qian Kun", "const_id": 2 },
+  { "citizen_id": "9000000000028", "full_name": "Xiao Dejun", "const_id": 2 },
+  { "citizen_id": "9000000000029", "full_name": "Wong Kunhang", "const_id": 2 },
+  { "citizen_id": "9000000000030", "full_name": "Liu Yangyang", "const_id": 2 }
+]
+
+### GET all Voter with vote status 
+GET http://127.0.0.1:8000/Voters
+
+### GET Voter with vote status ทีละคน
+GET http://127.0.0.1:8000/Voters/2
+
+### PATCH for Update vote status -> vote สส แบบแบ่งเขต already
+PATCH http://127.0.0.1:8000/Voters/2/vote-status?has_voted_const=1
+
+### PATCH for Update vote status -> vote สส แบบบัญชีรายชื่อ (Party list) already
+PATCH http://127.0.0.1:8000/Voters/2/vote-status?has_voted_list=1
+
+# ข้อ 3 บันทึกการลงคะแนนรายบุคคลแบบไม่ระบุตัวตน / แสดงจํานวนผู้ลงคะแนนแยกตามเขตเลือกตั้งทั้งแบบพรรค และ ส.ส.เขต ได้ 
+### POST Ballots by type-> Constituency (เขต 1)
+POST http://127.0.0.1:8000/Ballots/
+
+{
+  "const_id": 1,
+  "candidate_id": 3,
+  "vote_type": "Constituency"
+} 
+
+### POST Ballots by type-> PartyList (เขต 1)
+POST http://127.0.0.1:8000/Ballots/
+
+{
+  "const_id": 1,
+  "party_id": 2,
+  "vote_type": "PartyList"
+}
+
+### POST Ballots -> Constituency (เขต 1)
+POST http://127.0.0.1:8000/Ballots/
+
+{
+  "const_id": 1,
+  "candidate_id": 1,
+  "vote_type": "Constituency"
+}
+
+### POST Ballots -> Constituency (เขต 1)
+POST http://127.0.0.1:8000/Ballots/
+
+{
+  "const_id": 1,
+  "candidate_id": 2,
+  "vote_type": "Constituency"
+}
+
+### POST Ballots -> Constituency (เขต 2)
+POST http://127.0.0.1:8000/Ballots/
+
+{
+  "const_id": 2,
+  "candidate_id": 4,
+  "vote_type": "Constituency"
+}
+
+### POST Ballots -> Constituency (เขต 2)
+POST http://127.0.0.1:8000/Ballots/
+
+{
+  "const_id": 2,
+  "candidate_id": 3,
+  "vote_type": "Constituency"
+}
+
+### POST Ballots -> Constituency (เขต 2)
+POST http://127.0.0.1:8000/Ballots/
+
+{
+  "const_id": 2,
+  "candidate_id": 2,
+  "vote_type": "Constituency"
+}
+
+### POST Ballots -> Constituency (เขต 2)
+POST http://127.0.0.1:8000/Ballots/
+
+{
+  "const_id": 2,
+  "candidate_id": 1,
+  "vote_type": "Constituency"
+}
+
+### POST Ballots -> PartyList (เขต 1)
+POST http://127.0.0.1:8000/Ballots/
+
+{
+  "const_id": 1,
+  "party_id": 1,
+  "vote_type": "PartyList"
+}
+
+### POST Ballots -> PartyList (เขต 1)
+POST http://127.0.0.1:8000/Ballots/
+
+{
+  "const_id": 1,
+  "party_id": 2,
+  "vote_type": "PartyList"
+}
+
+### POST Ballots -> PartyList (เขต 1)
+POST http://127.0.0.1:8000/Ballots/
+
+{
+  "const_id": 1,
+  "party_id": 3,
+  "vote_type": "PartyList"
+}
+
+### POST Ballots -> PartyList (เขต 2)
+POST http://127.0.0.1:8000/Ballots/
+
+{
+  "const_id": 2,
+  "party_id": 1,
+  "vote_type": "PartyList"
+}
+
+### POST Ballots -> PartyList (เขต 2)
+POST http://127.0.0.1:8000/Ballots/
+
+{
+  "const_id": 2,
+  "party_id": 3,
+  "vote_type": "PartyList"
+}
+
+### POST Ballots -> PartyList (เขต 2)
+POST http://127.0.0.1:8000/Ballots/
+
+{
+  "const_id": 2,
+  "party_id": 1,
+  "vote_type": "PartyList"
+}
+
+### GET All Constituency votes results 
+GET http://127.0.0.1:8000/Results/constituency-votes 
+
+### GET Constituency votes results แยกเขต
+GET http://127.0.0.1:8000/Results/constituency-votes/1
+
+### GET All Partylist votes results
+GET http://127.0.0.1:8000/Results/partylist-votes
+
+### GET Partylist votes results แยกเขต
+GET http://127.0.0.1:8000/Results/partylist-votes/1
+
+# ข้อ 4 แสดงผลการเลือกตั้งแบบพรรคการเมือง และแบบ ส.ส. เขต แบบภาพรวม และแบบแยกตามเขตได้
+
+### GET ผลการเลือกตั้งของสส.แบบแบ่งเขตทั้งหมด
+GET http://127.0.0.1:8000/Results/constituency/overall
+
+### GET ผลการเลือกตั้งของสส.แบบแบ่งเขตทีละเขต 
+GET http://127.0.0.1:8000/Results/constituency/by-const/1
+
+### GET  ผลการแบบPartyList ทั้งหมด 
+GET http://127.0.0.1:8000/Results/partylist/overall
+
+###GET  ผลการแบบPartyListแบบแยกตามเขต
+GET http://127.0.0.1:8000/Results/partylist/by-const/1
